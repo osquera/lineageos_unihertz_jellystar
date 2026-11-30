@@ -1,17 +1,17 @@
 [
   {
-    "datetime": 1795710603,
+    "datetime": 1795979463,
     "type": "UNOFFICIAL",
     "version": "24.0",
     "files": [
       {
-        "filename": "lineage-24.0-20261126-UNOFFICIAL-jellystar-signed.zip",
-        "url": "https://github.com/osquera/lineageos_unihertz_jellystar/releases/download/20261126/lineage-24.0-20261126-UNOFFICIAL-jellystar-signed.zip",
-        "sha256": "95a04e9939e7111be832ba922004445e0a2084e2f3b4a5894df54f1795bd32d2",
-        "size": 1457586187,
+        "filename": "lineage-24.0-20261129-UNOFFICIAL-jellystar-signed.zip",
+        "url": "https://github.com/osquera/lineageos_unihertz_jellystar/releases/download/20261129/lineage-24.0-20261129-UNOFFICIAL-jellystar-signed.zip",
+        "sha256": "ecf0d999d790486d244405ec2fdf7b1a37717c69a0d874c3dc0f590a42d4aa26",
+        "size": 1457584867,
         "os_patch_level": "2026-11-01",
         "os_sdk_level": 37,
-        "ota_property_files": "payload_metadata.bin:4747:125513,payload.bin:4747:1457578273,payload_properties.txt:1457583078:156,apex_info.pb:2187:1480,care_map.pb:3714:986,metadata:69:690,metadata.pb:827:1312"
+        "ota_property_files": "payload_metadata.bin:4747:125513,payload.bin:4747:1457576953,payload_properties.txt:1457581758:156,apex_info.pb:2187:1480,care_map.pb:3714:986,metadata:69:690,metadata.pb:827:1312"
       }
     ]
   }
