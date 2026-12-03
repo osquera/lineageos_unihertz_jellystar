@@ -1,0 +1,62 @@
+# Opens an issue when LineageOS has something newer than the last release in updates.json:
+# a newer security patch level on our branch, or a new LineageOS branch (new Android version).
+# Each finding opens one issue; it isn't opened again after it is closed.
+name: Upstream check
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare LineageOS with the last release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          open_issue() {
+            local title=$1 body=$2
+            if gh issue list --state all --limit 200 --json title -q '.[].title' | grep -Fxq "$title"; then
+              echo "Already reported: $title"
+            else
+              gh issue create --title "$title" --body "$body"
+            fi
+          }
+
+          version=$(jq -r '.[0].version' updates.json)
+          shipped_spl=$(jq -r '.[0].files[0].os_patch_level' updates.json)
+          branch="lineage-$version"
+          echo "Last release: LineageOS $version, security patch $shipped_spl"
+
+          # LineageOS sets the security patch per release config in vendor/lineage.
+          upstream_spl=""
+          for cfg in $(gh api "repos/LineageOS/android_vendor_lineage/contents/release/flag_values?ref=$branch" -q '.[].name'); do
+            spl=$(curl -fsSL "https://raw.githubusercontent.com/LineageOS/android_vendor_lineage/$branch/release/flag_values/$cfg/RELEASE_PLATFORM_SECURITY_PATCH.textproto" 2>/dev/null \
+                  | sed -n 's/.*string_value: *"\([0-9-]*\)".*/\1/p' || true)
+            if [ -n "$spl" ] && [[ "$spl" > "$upstream_spl" ]]; then upstream_spl=$spl; fi
+          done
+          echo "$branch security patch: ${upstream_spl:-unknown}"
+
+          if [ -n "$upstream_spl" ] && [[ "$upstream_spl" > "$shipped_spl" ]]; then
+            open_issue "Security patch $upstream_spl available on $branch" \
+              "LineageOS $branch is on the $upstream_spl security patch; the last release has $shipped_spl. Sync and build a new release."
+          fi
+
+          # A newer lineage-X.Y branch means a new LineageOS / Android version to port to.
+          newest=$(gh api --paginate "repos/LineageOS/android/branches?per_page=100" -q '.[].name' \
+                   | grep -E '^lineage-[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          echo "Newest LineageOS branch: $newest"
+          if [ "$newest" != "$branch" ] && [ "$(printf '%s\n%s\n' "$branch" "$newest" | sort -V | tail -1)" = "$newest" ]; then
+            open_issue "New LineageOS branch: $newest" \
+              "LineageOS has a new branch, $newest (we're on $branch). The device tree, kernel and vendor need porting before builds move to it."
+          fi
