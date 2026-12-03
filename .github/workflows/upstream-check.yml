@@ -1,15 +1,20 @@
 # Opens an issue when LineageOS has something newer than the last release in updates.json:
 # a newer security patch level on our branch, or a new LineageOS branch (new Android version).
 # Each finding opens one issue; it isn't opened again after it is closed.
+# It also writes the README's security patch badge (security-patch.json on the badges branch).
 name: Upstream check
 
 on:
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
+  # A release changes updates.json: refresh the badge right away.
+  push:
+    branches: [lineage-24.0]
+    paths: [updates.json]
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
@@ -50,7 +55,14 @@ jobs:
           if [ -n "$upstream_spl" ] && [[ "$upstream_spl" > "$shipped_spl" ]]; then
             open_issue "Security patch $upstream_spl available on $branch" \
               "LineageOS $branch is on the $upstream_spl security patch; the last release has $shipped_spl. Sync and build a new release."
+            message="$shipped_spl ($upstream_spl available)" color=orange
+          elif [ -n "$upstream_spl" ]; then
+            message="$shipped_spl (latest)" color=brightgreen
+          else
+            message="$shipped_spl" color=lightgrey
           fi
+          jq -n --arg m "$message" --arg c "$color" \
+            '{schemaVersion: 1, label: "security patch", message: $m, color: $c}' > "$RUNNER_TEMP/security-patch.json"
 
           # A newer lineage-X.Y branch means a new LineageOS / Android version to port to.
           newest=$(gh api --paginate "repos/LineageOS/android/branches?per_page=100" -q '.[].name' \
@@ -59,4 +71,23 @@ jobs:
           if [ "$newest" != "$branch" ] && [ "$(printf '%s\n%s\n' "$branch" "$newest" | sort -V | tail -1)" = "$newest" ]; then
             open_issue "New LineageOS branch: $newest" \
               "LineageOS has a new branch, $newest (we're on $branch). The device tree, kernel and vendor need porting before builds move to it."
+          fi
+
+      - name: Update the security patch badge
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin badges; then
+            git checkout -q -B badges FETCH_HEAD
+          else
+            git checkout -q --orphan badges && git rm -rfq .
+          fi
+          cp "$RUNNER_TEMP/security-patch.json" security-patch.json
+          git add security-patch.json
+          if git diff --cached --quiet; then
+            echo "Badge unchanged"
+          else
+            git commit -qm "Security patch badge: $(jq -r .message security-patch.json)"
+            git push -q origin badges
           fi

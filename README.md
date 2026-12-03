@@ -8,6 +8,7 @@ A daily-driver phone without Google's or Unihertz's preinstalled apps.
 [![Latest release](https://img.shields.io/github/v/release/osquera/lineageos_unihertz_jellystar?label=release&color=167c80)](https://github.com/osquera/lineageos_unihertz_jellystar/releases/latest)
 ![LineageOS 24.0](https://img.shields.io/badge/LineageOS-24.0-167c80)
 ![Android 17](https://img.shields.io/badge/Android-17-3ddc84)
+[![Security patch](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fosquera%2Flineageos_unihertz_jellystar%2Fbadges%2Fsecurity-patch.json&cacheSeconds=3600)](https://github.com/osquera/lineageos_unihertz_jellystar/actions/workflows/upstream-check.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/osquera/lineageos_unihertz_jellystar/total?color=orange&cacheSeconds=21600)](https://github.com/osquera/lineageos_unihertz_jellystar/releases)
 
