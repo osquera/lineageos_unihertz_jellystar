@@ -1,6 +1,6 @@
 # Jelly Star: hardware and feature status
 
-Tested on hardware with LineageOS 23.2 and 24.0 built from this tree. Keep this file up to date when
+Tested on hardware with LineageOS 23.2 and 24.0 built from this tree (kernel modules, DTB and DTBO built from source since 2026-11-22). Keep this file up to date when
 something is tested or fixed.
 
 ## Working
@@ -16,26 +16,27 @@ something is tested or fixed.
 | Audio | Speaker, microphone | |
 | Audio | Headphone jack (wired headset) | Detected and used for audio. On the test unit it was not detected for a while (on stock too), later it worked with an AUX headset: most likely the plug or headset |
 | Audio | FM radio | Tuning works with a wired headset as antenna (tested 2026-10-27). |
-| Audio | Bluetooth media audio (A2DP), aptX | Tested with EPOS ADAPT 660 |
+| Audio | Bluetooth media audio (A2DP), aptX | Tested with EPOS ADAPT 660 (again on 24.0, 2026-12-01) |
 | Audio | Bluetooth headset microphone (HFP) | Works in calls/VoIP; voice recorder apps use the phone mic (normal Android behaviour) |
 | Connectivity | Wi-Fi 2.4 and 5 GHz | 802.11ac |
 | Connectivity | Wi-Fi hotspot, USB tethering, Bluetooth tethering | Hotspot also tested over 4G mobile data |
 | Connectivity | Bluetooth | Factory MAC address kept |
 | Connectivity | NFC | Reads bank cards (Metrodroid) and works as a card (an NFC gym check-in app); TMS chip, AOSP NFC stack |
 | Connectivity | USB file transfer (MTP) | |
+| Connectivity | USB OTG (host mode) | Since 20261203: the phone powers plugged-in devices and switches to host mode. Tested with another phone (recognized as a USB device, with *USB controlled by: This device*) and a mouse charging from the phone. A USB stick or keyboard not tested yet |
 | Connectivity | GPS | |
 | Storage | microSD card | Tested by a user with a 1 TB card in the SIM tray |
-| Camera | Rear (12 MP) and front (8 MP) photo | |
+| Camera | Rear (12 MP) and front (8 MP) photo | DMA errors, preview lines and reboots with the source-built kernel fixed in 20261203 (the camera clocks now follow the core voltage like on stock) |
 | Camera | 1080p video recording | Hardware H.264 encoder, audio recorded |
 | Media | 1080p video playback | Hardware decoder (`c2.mtk.avc.decoder`), smooth; HEVC and VP9 hardware decoders also present |
 | Camera | Torch / flash | Both LEDs work; torch uses the cold LED, like stock |
 | Sensors | Accelerometer, gyroscope, magnetometer, light, proximity, step counter | |
 | Security | Fingerprint | Enroll and unlock |
 | Security | File-based encryption, SELinux enforcing | With a PIN, user storage stays locked after reboot until the PIN is entered |
-| Lights | Front RGB LED | LineageOS's notification and battery light through the lights HAL (since 2026-11-25; retest): any colour, per-app colours, blinking. Replaced the app's own front-LED settings |
+| Lights | Front RGB LED | LineageOS's notification and battery light through the lights HAL (since 2026-11-25): any colour, per-app colours, blinking (mixed colours blink correctly since 2026-11-26). Replaced the app's own front-LED settings |
 | Lights | Back LED | Quick Settings tile "Back light" with a brightness slider; pulses for notifications, breathes while charging (screen off), flashes for incoming calls. Toggle broadcast for key remappers |
 | Lights | IR blaster | |
-| Power | Charging, battery reporting | Battery usage estimates use stock's power profile (2000 mAh, measured component currents) |
+| Power | Charging, battery reporting | Wall and USB-PD chargers fixed in 20261129 (before, they could show "Connected, not charging"). Battery usage estimates use stock's power profile (2000 mAh, measured component currents) |
 | Power | Charging control | Settings > Battery > Charging control (LineageOS's): stops charging at the chosen level and runs the phone from the charger. Replaced our own charge limit on 2026-11-25; retest with the HAL |
 | Power | Charging while powered off | Power key boots from the charging screen |
 | Power | Standby / deep sleep | About 0.6 %/hour overnight (100 % → 94 % in 10 hours) |
@@ -51,7 +52,7 @@ something is tested or fixed.
 | Install | Back to stock with SP Flash Tool | Works (Download Only, stock V01.00.04 with blank `misc` and `metadata`). USB timeouts during writing can need a few retries; reconnect in download mode each time |
 | Apps | microG | LineageOS's built-in signature spoofing for the official microG apps: install microG Services and Companion as normal apps, Self-Check passes. No special build needed |
 | Apps | Public transport and gym check-in | Rejsekort's Rejsebillet app (Danish public transport) and an NFC gym check-in app work. Tested with microG installed and Magisk's DenyList hiding root from them |
-| Apps | Root (Magisk) | Patch this build's `boot.img` in the Magisk app and flash it to the active slot (`fastboot flash boot`); after each update use "Install to inactive slot" before rebooting |
+| Apps | Root (Magisk, KernelSU) | Each release has `boot-magisk-v*.img` and `boot-kernelsu-v*.img` (KernelSU in LKM mode, since 20261203): flash one to the active slot (`fastboot flash boot_a` or `boot_b`). Or patch this build's `boot.img` in the Magisk app. With Magisk, after each update use "Install to inactive slot" only once the Updater has finished |
 
 ## Not working / not supported
 
@@ -70,5 +71,4 @@ something is tested or fixed.
 |---|---|
 | Wi-Fi calling | In progress. MediaTek's Wi-Fi offload service (inside `ImsService`) runs and reports Wi-Fi to the vendor ePDG daemon (`epdg_wod`); stock disables Wi-Fi calling at device level (`config_device_wfc_ims_available`). Being tested with that enabled on 3 Denmark |
 | Emergency calls | Not to be tested by calling; number list verified |
-| USB OTG (host mode) | USB-C adapter with a stick or keyboard |
 
