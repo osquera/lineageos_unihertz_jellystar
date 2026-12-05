@@ -18,6 +18,12 @@ ro.vendor.mtk_audio_tuning_tool_ver=V1
 # NFC (as stock)
 persist.vendor.tms.nfc.log=55
 
+# Charging: the charger DT sets enable-fast-charging-indicator, so mtk_charger only runs the
+# algorithms whose ID bit is in fast_chg_indicator (init.mt6789.rc writes this property there).
+# 4 = PDC_ID (USB-PD). PD stays at 5 V because the RT9471 can't measure input current. Without
+# it, USB-PD chargers detected as SDP by BC1.2 stay at 500 mA.
+persist.vendor.mediatek.fast_charging.support=4
+
 # Stock vendor build.prop (V01.00.04), without face unlock
 apexd.config.dm_create.timeout=5000
 avf.remote_attestation.enabled=0
