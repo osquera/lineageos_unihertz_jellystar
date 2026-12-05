@@ -64,8 +64,10 @@ jobs:
           jq -n --arg m "$message" --arg c "$color" \
             '{schemaVersion: 1, label: "security patch", message: $m, color: $c}' > "$RUNNER_TEMP/security-patch.json"
 
-          # A newer lineage-X.Y branch means a new LineageOS / Android version to port to.
-          newest=$(gh api --paginate "repos/LineageOS/android/branches?per_page=100" -q '.[].name' \
+          # A newer lineage-X.Y branch means a new LineageOS / Android version to port to. Check
+          # vendor_lineage, not the manifest: a new manifest branch starts as a copy of the current
+          # one (lineage-24.2 still pointed at lineage-24.0), and the project branches come later.
+          newest=$(gh api --paginate "repos/LineageOS/android_vendor_lineage/branches?per_page=100" -q '.[].name' \
                    | grep -E '^lineage-[0-9]+\.[0-9]+$' | sort -V | tail -1)
           echo "Newest LineageOS branch: $newest"
           if [ "$newest" != "$branch" ] && [ "$(printf '%s\n%s\n' "$branch" "$newest" | sort -V | tail -1)" = "$newest" ]; then
