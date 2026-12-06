@@ -38,7 +38,7 @@ something is tested or fixed.
 | Lights | IR blaster | |
 | Power | Charging, battery reporting | Wall and USB-PD chargers fixed in 20261129 (before, they could show "Connected, not charging"). USB-PD chargers charge at full speed since 20261204: about 2 A into the battery with a 5 V / 3 A PD contract (before, a PD charger that USB detection saw as a computer port stayed at 500 mA). Battery usage estimates use stock's power profile (2000 mAh, measured component currents) |
 | Power | Charging control | Settings > Battery > Charging control (LineageOS's): stops charging at the chosen level and runs the phone from the charger. Replaced our own charge limit on 2026-11-25. Tested on 2026-12-04: above the limit, charging stops and the phone runs from the charger |
-| Power | Charging while powered off | Power key boots from the charging screen |
+| Power | Charging while powered off | About 2 A, as when on: 5 % → 84 % in 45 minutes (2026-12-06), and the battery percentage after booting matched the battery voltage. Power key boots from the charging screen |
 | Power | Standby / deep sleep | About 0.6 %/hour overnight (100 % → 94 % in 10 hours) |
 | Modem | Firmware, IMEI, network search | Emergency-only camping without a SIM; Danish emergency number list loads |
 | Telephony | Calls, SMS, 4G mobile data | Tested with Lycamobile on Telia's network (238-20). This network does not allow VoLTE for the SIM (it reports no IMS voice support), so calls use 2G. The modem reports this MVNO as roaming, so data needs "Roaming" enabled for the SIM |
@@ -71,5 +71,4 @@ something is tested or fixed.
 |---|---|
 | Wi-Fi calling | In progress. MediaTek's Wi-Fi offload service (inside `ImsService`) runs and reports Wi-Fi to the vendor ePDG daemon (`epdg_wod`); stock disables Wi-Fi calling at device level (`config_device_wfc_ims_available`). Being tested with that enabled on 3 Denmark |
 | Emergency calls | Not to be tested by calling; number list verified |
-| Battery % after charging while powered off | Since 20261204 the gauge corrects a boot reading that is far below the battery voltage (charge added while off could be missing until the next full charge). Needs a charge from low while powered off |
 
