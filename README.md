@@ -220,12 +220,12 @@ tile opens the Lights screen. Key remapping apps can toggle it with the broadcas
 
 ### Red button
 
-*Settings > System > Red button*: toggle the flashlight, toggle the back light, open the
+*Settings > System > Buttons > Additional buttons* (its summary shows the current action): toggle the flashlight, toggle the back light, open the
 camera, or *Let apps decide* to leave the button to an app such as Key Mapper. Flashlight and
 back light also work with the screen off; in a pocket the button is ignored.
 
 <p>
-<img src="docs/screenshots/system_redbutton.png" width="200" alt="Settings > System, with the Red button entry at the bottom">
+<img src="docs/screenshots/buttons_redbutton.png" width="200" alt="Settings > System > Buttons, with Additional buttons under Extras showing the red button's action">
 <img src="docs/screenshots/redkey.png" width="200" alt="Red button screen with the four actions">
 </p>
 

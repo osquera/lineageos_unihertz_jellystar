@@ -12,6 +12,7 @@
     <uses-permission android:name="android.permission.REBOOT" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="lineageos.permission.MANAGE_REMOTE_PREFERENCES" />
 
     <!-- Persistent so it can follow screen, charger and phone state for the effects. -->
     <application
@@ -74,21 +75,33 @@
                 android:resource="@string/lights_summary" />
         </activity>
 
+        <!-- Settings > System > Buttons > Additional buttons (LineageParts shows that entry
+             when a system app handles this action); RedKeySummary fills in its summary. -->
         <activity
             android:name=".RedKeyActivity"
             android:exported="true"
             android:label="@string/redkey_title"
             android:theme="@android:style/Theme.DeviceDefault.DayNight">
             <intent-filter>
-                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <action android:name="org.lineageos.settings.device.ADDITIONAL_BUTTONS_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <meta-data
-                android:name="com.android.settings.category"
-                android:value="com.android.settings.category.ia.system" />
+                android:name="org.lineageos.settings.summary.receiver"
+                android:value="org.lineageos.jellystar.ledbelt.RedKeySummary" />
             <meta-data
-                android:name="com.android.settings.summary"
-                android:resource="@string/redkey_summary" />
+                android:name="org.lineageos.settings.summary.key"
+                android:value="additional_buttons" />
         </activity>
+
+        <receiver
+            android:name=".RedKeySummary"
+            android:exported="true"
+            android:permission="lineageos.permission.MANAGE_REMOTE_PREFERENCES">
+            <intent-filter>
+                <action android:name="lineageos.intent.action.UPDATE_PREFERENCE" />
+            </intent-filter>
+        </receiver>
 
 
         <activity

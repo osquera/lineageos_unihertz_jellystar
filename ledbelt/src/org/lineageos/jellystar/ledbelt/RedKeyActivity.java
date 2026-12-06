@@ -14,7 +14,7 @@ import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-/** Chooses what the red shortcut key does. Settings > System > Red button. */
+/** Chooses what the red shortcut key does. Settings > System > Buttons > Additional buttons. */
 public class RedKeyActivity extends Activity {
     private static final String[] ACTIONS = {
         KeyHandler.ACTION_APPS, KeyHandler.ACTION_TORCH, KeyHandler.ACTION_BACKLIGHT,
@@ -24,6 +24,15 @@ public class RedKeyActivity extends Activity {
         R.string.redkey_apps, R.string.redkey_torch, R.string.redkey_backlight,
         R.string.redkey_camera,
     };
+
+    /** Label of the action the key does now, for RedKeySummary. */
+    static int currentLabel() {
+        String current = SystemProperties.get(KeyHandler.PROP_ACTION, KeyHandler.ACTION_APPS);
+        for (int i = 0; i < ACTIONS.length; i++) {
+            if (ACTIONS[i].equals(current)) return LABELS[i];
+        }
+        return LABELS[0];
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,8 +52,10 @@ public class RedKeyActivity extends Activity {
             group.addView(b);
             if (ACTIONS[i].equals(current)) b.setChecked(true);
         }
-        group.setOnCheckedChangeListener((g, id) ->
-                SystemProperties.set(KeyHandler.PROP_ACTION, ACTIONS[id - 1]));
+        group.setOnCheckedChangeListener((g, id) -> {
+            SystemProperties.set(KeyHandler.PROP_ACTION, ACTIONS[id - 1]);
+            RedKeySummary.notifyChanged(this);
+        });
         content.addView(group);
 
         TextView help = new TextView(this);

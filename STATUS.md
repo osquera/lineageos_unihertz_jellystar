@@ -12,7 +12,7 @@ something is tested or fixed.
 | Display | Auto-rotate | |
 | Buttons | Power, volume up/down | |
 | Buttons | Capacitive back / home / recents | Haptic feedback via `cap_touch.kl`; declared as hardware keys, so no on-screen navigation by default and LineageOS's Settings > System > Buttons (long-press/double-tap actions, navbar toggle) is available |
-| Buttons | Red shortcut key | Settings > System > Red button: flashlight, back light, camera, or pass to apps (e.g. Key Mapper). Flashlight and back light also work with the screen off |
+| Buttons | Red shortcut key | Settings > System > Buttons > Additional buttons: flashlight, back light, camera, or pass to apps (e.g. Key Mapper). Flashlight and back light also work with the screen off |
 | Audio | Speaker, microphone | |
 | Audio | Headphone jack (wired headset) | Detected and used for audio. On the test unit it was not detected for a while (on stock too), later it worked with an AUX headset: most likely the plug or headset |
 | Audio | FM radio | Tuning works with a wired headset as antenna (tested 2026-10-27). |
