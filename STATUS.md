@@ -35,7 +35,7 @@ something is tested or fixed.
 | Security | File-based encryption, SELinux enforcing | With a PIN, user storage stays locked after reboot until the PIN is entered |
 | Lights | Front RGB LED | LineageOS's notification and battery light through the lights HAL (since 2026-11-25): any colour, per-app colours, blinking (mixed colours blink correctly since 2026-11-26). Replaced the app's own front-LED settings |
 | Lights | Back LED | Quick Settings tile "Back light" with a brightness slider; pulses for notifications, breathes while charging (screen off), flashes for incoming calls. Toggle broadcast for key remappers |
-| Lights | IR blaster | |
+| Lights | IR blaster | Works when tested with [iodn/android-ir-blaster](https://github.com/iodn/android-ir-blaster) | 
 | Power | Charging, battery reporting | Wall and USB-PD chargers fixed in 20261129 (before, they could show "Connected, not charging"). USB-PD chargers charge at full speed since 20261204: about 2 A into the battery with a 5 V / 3 A PD contract (before, a PD charger that USB detection saw as a computer port stayed at 500 mA). Battery usage estimates use stock's power profile (2000 mAh, measured component currents) |
 | Power | Charging control | Settings > Battery > Charging control (LineageOS's): stops charging at the chosen level and runs the phone from the charger. Replaced our own charge limit on 2026-11-25. Tested on 2026-12-04: above the limit, charging stops and the phone runs from the charger |
 | Power | Charging while powered off | About 2 A, as when on: 5 % → 84 % in 45 minutes (2026-12-06), and the battery percentage after booting matched the battery voltage. Power key boots from the charging screen |
