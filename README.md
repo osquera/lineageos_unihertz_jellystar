@@ -65,7 +65,8 @@ The full list, including what's still untested, is in [STATUS.md](STATUS.md).
   works from release 20261028-2 on: Unihertz's updater keeps the Android 13 partition layout
   (with extra `init_boot` partitions), which older releases bootlooped on.
 - A computer with [Android platform-tools](https://developer.android.com/tools/releases/platform-tools)
-  (`adb` and `fastboot`) and a USB-C data cable.
+  (`adb` and `fastboot`) and a USB-C data cable. Use the current version: older `fastboot`
+  versions stop at `fastboot reboot recovery` with "unknown reboot target recovery".
 - From the [latest release](https://github.com/osquera/lineageos_unihertz_jellystar/releases/latest):
   `boot.img`, `vendor_boot.img`, `dtbo.img`, `vbmeta.img`, the
   `lineage-24.0-*-UNOFFICIAL-jellystar-signed.zip` and `SHA256SUMS`. Check the downloads:
