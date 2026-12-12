@@ -5,6 +5,7 @@
 #
 # Development only (permissive test builds). If the boot hasn't completed after 180 s, writes a
 # report (kernel log, boot properties, process list, logcat) as plain text into expdb at 64 MiB,
+# with a kernel log snapshot every 5 s before that at 32 MiB,
 # then reboots so the bootloader retries the slot. The first 126 MiB of expdb are unused (the
 # preloader and LK log to the last 2 MiB), and expdb can be read back from the other slot with dd.
 # It reboots rather than panics: after a kernel exception, the stock vendor's AEE daemon on the
@@ -33,10 +34,27 @@ save() {
 
 echo "JSDBG-START uptime $(cat /proc/uptime)" > $out
 save
-sleep 180
-[ "$(getprop sys.boot_completed)" = 1 ] && exit 0
-# Power-off charging never completes the boot.
-[ "$(getprop ro.bootmode)" = charger ] && exit 0
+
+# Until then, save the kernel log (it includes init's errors) and the properties every 5 s at
+# 32 MiB, so a boot that init reboots early still leaves its last state behind.
+snap=/dev/jellystar-boot-snap.txt
+i=0
+while [ $i -lt 36 ]; do
+    sleep 5
+    [ "$(getprop sys.boot_completed)" = 1 ] && exit 0
+    # Power-off charging never completes the boot.
+    [ "$(getprop ro.bootmode)" = charger ] && exit 0
+    {
+        echo "JSDBG-SNAP uptime $(cat /proc/uptime)"
+        timeout 10 dmesg
+        echo "=== getprop"
+        timeout 5 getprop
+        echo "JSDBG-SNAP-END"
+    } > $snap 2>&1
+    make_node
+    timeout 20 dd if=$snap of=$dev bs=1048576 seek=32 conv=notrunc,fsync
+    i=$((i + 1))
+done
 
 {
     echo "=== boot not completed, uptime $(cat /proc/uptime)"
