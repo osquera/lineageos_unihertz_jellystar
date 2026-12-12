@@ -64,8 +64,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libtinyxml2-mtk.so',
         'vendor/lib/libexpat-mtk.so',
         'vendor/lib64/libexpat-mtk.so',
-        # Loaded by hardware/mediatek's libwifi-hal-wrapper under this name.
-        'vendor/lib64/libwifi-hal-mtk.so',
         # SONAME libspeech_enh.so, not the file name.
         'vendor/lib/libspeech_enh_lib.so',
         'vendor/lib64/libspeech_enh_lib.so',

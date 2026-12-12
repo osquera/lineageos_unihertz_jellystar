@@ -1544,7 +1544,6 @@ vendor/etc/init/init.connfem.rc
 vendor/etc/init/init.wlan_drv.rc
 vendor/etc/init/init.wmt_drv.rc
 vendor/etc/wifi/p2p_supplicant_overlay.conf
-vendor/etc/wifi/wpa_supplicant.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
 vendor/firmware/connfem.cfg
 vendor/firmware/fm_cust.cfg
@@ -1555,7 +1554,6 @@ vendor/firmware/WIFI_RAM_CODE_soc2_2_1e_1.bin
 vendor/firmware/WMT_SOC.cfg
 vendor/lib/libconnfem.so
 vendor/lib64/libconnfem.so
-vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so
 vendor/lib64/libwifical.so
 vendor/lib64/libwifitest.so
 vendor/lib64/libwifitesttool.so

@@ -380,18 +380,17 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
     hardware/google/pixel \
-    hardware/mediatek
+    hardware/mediatek \
+    hardware/mediatek/wlan/wifi_hal
 
 
-# Wi-Fi
-# The stock A16 libwifi-hal fills the current wifi_hal_fn layout, so the wrapper needs no
-# use_pre_* struct flag.
+# Wi-Fi: the Wi-Fi HAL is hardware/mediatek's libwifi-hal-mediatek (BOARD_WLAN_DEVICE).
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service-lazy \
     hostapd \
-    libwifi-hal-wrapper \
     wlan_assistant \
-    wpa_supplicant
+    wpa_supplicant \
+    wpa_supplicant.conf
 
 # Proprietary
 $(call inherit-product, vendor/unihertz/jellystar/jellystar-vendor.mk)
