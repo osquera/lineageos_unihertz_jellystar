@@ -11,5 +11,8 @@
 <carrier_config_list>
     <carrier_config>
         <boolean name="carrier_volte_available_bool" value="true" />
+        <!-- Some carriers' configs (Verizon's) hide the APN menu. -->
+        <boolean name="apn_expand_bool" value="true" />
+        <boolean name="allow_adding_apns_bool" value="true" />
     </carrier_config>
 </carrier_config_list>

@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Tells the MediaTek RIL whether mobile data and data roaming are on, as stock's framework
+// does. Runs in the radio domain, which may already call the telephony HALs.
+android_app {
+    name: "JellyStarDataSync",
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+}
