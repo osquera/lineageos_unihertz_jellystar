@@ -151,6 +151,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     TeleServiceJellystar
 
+# Mobile data: stock's framework tells the MediaTek RIL whether data and roaming are on. Without
+# it, Verizon's modem profile refuses the internet APN. datasync/ does that instead.
+PRODUCT_PACKAGES += \
+    JellyStarDataSync
+
 # ImsService loads the video telephony libraries (libmtk_vt_wrapper etc.) at startup; they need
 # libhidltransport, which is not in the default system image.
 PRODUCT_PACKAGES += \

@@ -43,6 +43,7 @@ something is tested or fixed.
 | Modem | Firmware, IMEI, network search | Emergency-only camping without a SIM; Danish emergency number list loads |
 | Telephony | Calls, SMS, 4G mobile data | Tested with Lycamobile on Telia's network (238-20). This network does not allow VoLTE for the SIM (it reports no IMS voice support), so calls use 2G. The modem reports this MVNO as roaming, so data needs "Roaming" enabled for the SIM |
 | Telephony | VoLTE (HD voice over 4G) | Tested with 3 Denmark (238-06): IMS registers over LTE and calls stay on 4G with HD audio. Uses MediaTek's stock `ImsService`. Offered for every SIM (CarrierConfig overlay); it registers wherever the network allows VoLTE for the SIM (not Lycamobile on Telia). Some carriers only allow VoLTE on phones they have approved |
+| Telephony | Mobile data on Verizon | Needs the modem to be told that data is on (`datasync/`); without it only IMS connects. The same RIL call was tested on 20261212 from a root script, also as the `radio` user: LTE data works. The app itself has not been built or tested yet |
 | Telephony | Speakerphone | |
 | Telephony | MMS | Reported working by a user with RedPocket (AT&T network, USA) on a removable eSIM card.|
 | Telephony | Foreign SIMs | Tested with a Faroese Telecom SIM (288-01) roaming on TDC: calls and SMS work. VoLTE does not register while roaming (TDC reports VoLTE support, the modem does not attempt IMS), most likely no VoLTE roaming between the two carriers. Data uses LineageOS's worldwide APN list |

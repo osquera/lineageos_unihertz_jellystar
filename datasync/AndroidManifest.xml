@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.jellystar.datasync"
+    android:sharedUserId="android.uid.phone">
+
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+
+    <!-- Persistent and direct boot aware: data has to work before the first unlock. -->
+    <application
+        android:name=".DataSyncApp"
+        android:label="JellyStarDataSync"
+        android:persistent="true"
+        android:directBootAware="true" />
+</manifest>
