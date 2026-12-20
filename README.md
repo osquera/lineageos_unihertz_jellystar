@@ -66,7 +66,9 @@ The full list, including what's still untested, is in [STATUS.md](STATUS.md).
   (with extra `init_boot` partitions), which older releases bootlooped on.
 - A computer with [Android platform-tools](https://developer.android.com/tools/releases/platform-tools)
   (`adb` and `fastboot`) and a USB-C data cable. Use the current version: older `fastboot`
-  versions stop at `fastboot reboot recovery` with "unknown reboot target recovery".
+  versions stop at `fastboot reboot recovery` with "unknown reboot target recovery". On macOS,
+  Homebrew's `fastboot` failed at `fastboot flashing unlock` with `usb_write failed with status
+  e00002c0`; Google's platform-tools download (or a Linux computer) worked.
 - From the [latest release](https://github.com/osquera/lineageos_unihertz_jellystar/releases/latest):
   `boot.img`, `vendor_boot.img`, `dtbo.img`, `vbmeta.img`, the
   `lineage-24.0-*-UNOFFICIAL-jellystar-signed.zip` and `SHA256SUMS`. Check the downloads:
@@ -107,6 +109,11 @@ The full list, including what's still untested, is in [STATUS.md](STATUS.md).
    ```
    The progress on the computer stops at about 47% and then prints `Total xfer: 1.00x`;
    that means it's done.
+
+   If `adb sideload` says *unauthorized* or *no devices*, the phone isn't waiting for the
+   package yet: choose *Apply update > Apply from ADB* on the phone and run the command again.
+   Don't choose *Reboot system now* before the sideload has finished: the phone has the
+   LineageOS boot images but not the system yet, and it would boot loop.
 6. Recovery then asks **"To install additional packages, you need to reboot recovery first.
    Do you want to reboot to recovery now?"** Choose **No** (it's only for add-ons such as
    [Google apps](#google-apps-optional)), then **Reboot system now**. The first boot takes a
@@ -176,14 +183,15 @@ Store can't download, Google backup), you can add **MindTheGapps** during the in
 >   (*Format data*), because both use the package name `com.google.android.gms`.
 > - Play Integrity still fails, so apps that require it won't work with Google apps either.
 
-1. Download the latest **MindTheGapps 16.0.0 arm64** zip from
-   [MindTheGapps' releases](https://github.com/MindTheGapps/16.0.0-arm64/releases/latest).
+1. Download the latest **MindTheGapps 17.0.0 arm64** zip from
+   [MindTheGapps' releases](https://github.com/MindTheGapps/17.0.0-arm64/releases/latest).
+   LineageOS 24.0 is Android 17; the 16.0.0 packages don't install on it.
 2. Follow the install steps above up to step 5 (sideloading LineageOS).
 3. At step 6, when recovery asks *"To install additional packages, you need to reboot recovery
    first"*, choose **Yes**. Recovery restarts.
 4. *Apply update > Apply from ADB*, then on the computer:
    ```sh
-   adb sideload MindTheGapps-16.0.0-arm64-*.zip
+   adb sideload MindTheGapps-17.0.0-arm64-*.zip
    ```
    If recovery warns that the package's signature can't be verified, choose **Yes** to
    continue (MindTheGapps isn't signed with this build's keys).
@@ -276,6 +284,32 @@ reconnect in download mode and run it again; it can take a few attempts. Use **F
 Upgrade** (needed to switch partition layouts, e.g. from Android 13 firmware) or **Download
 Only**, never *Format All + Download*: it erases the IMEI and calibration data, which the phone
 cannot work without. Power the phone off, hold Volume Up + Volume Down and plug in USB.
+
+**If the phone boot loops** and won't stay off, you don't need the button timing: the phone
+passes through its *preloader* USB mode for a second on every restart, and a loop that keeps
+starting SP Flash Tool catches it. On Linux, from the firmware folder (with
+`download_agent/flash.xml`; set `SPFT` to where SP Flash Tool is):
+
+```sh
+SPFT=$HOME/Downloads/SP_Flash_Tool_v6.2228_Linux
+for i in $(seq 1 150); do
+  sudo LD_LIBRARY_PATH=$SPFT:$SPFT/lib $SPFT/SPFlashToolV6 -f download_agent/flash.xml -c download > spft_log.txt 2>&1 && break
+  grep -q -E 'connect brom successed|enter DA mode START' spft_log.txt && { tail -20 spft_log.txt; break; }
+  sleep 2
+done
+```
+
+Start it, then plug in the looping phone and leave it until the flash finishes (`-c download`
+is *Download Only*). Good to know:
+
+- `lsusb` showing **"MediaTek Inc. MT6227"** (`0e8d:0003`) is the chip's BootROM mode, whatever
+  the chip; SP Flash Tool v6 doesn't connect there. The mode it needs is the *preloader*
+  (`0e8d:2000`).
+- If SP Flash Tool fails at once with an empty `error_msg:`, something else has grabbed the
+  phone's USB port: stop ModemManager (`sudo systemctl stop ModemManager`) and, on
+  Ubuntu/Debian, remove `brltty`.
+- If the phone stays dark instead, unplug it and hold **Power + Volume Down for about
+  30 seconds**, then plug it in again while the loop runs.
 
 - **Back to stock:** Unihertz's stock Android 16 firmware for your region
   ([EEA](https://drive.google.com/drive/folders/1Tqz0NYr2a9XLjOBRl-tcZYJKMoDMSjuE) or [non-EEA](https://drive.google.com/drive/folders/1lbFlSkkFQlNyOaGL8HdICZ0pH1tgte79)), with blank `misc` and `metadata` images (otherwise the
