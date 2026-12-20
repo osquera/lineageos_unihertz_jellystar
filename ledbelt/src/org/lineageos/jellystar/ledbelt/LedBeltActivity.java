@@ -12,16 +12,23 @@ import android.widget.Switch;
 
 /** Back light settings; opened from Settings and by long-pressing the tile. */
 public class LedBeltActivity extends Activity {
+    private Switch mOnSwitch;
+    private SeekBar mSlider;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ledbelt);
         Insets.apply(findViewById(android.R.id.content));
 
-        SeekBar slider = findViewById(R.id.brightness);
-        slider.setMax(LedBelt.MAX);
-        slider.setProgress(LedBelt.isOn() ? LedBelt.getBrightness() : LedBelt.getSavedLevel(this));
-        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+        mOnSwitch = findViewById(R.id.light_on);
+
+        // The slider sets the level. While the light is off, it lights up only during dragging
+        // as a preview, and goes off again on release.
+        mSlider = findViewById(R.id.brightness);
+        mSlider.setMin(1);
+        mSlider.setMax(LedBelt.MAX);
+        mSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 if (!fromUser) return;
@@ -33,13 +40,28 @@ public class LedBeltActivity extends Activity {
             public void onStartTrackingTouch(SeekBar seekBar) {}
 
             @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {}
+            public void onStopTrackingTouch(SeekBar seekBar) {
+                if (!mOnSwitch.isChecked()) {
+                    LedBelt.setBrightness(0);
+                }
+            }
         });
 
         bindSwitch(R.id.fx_notification, LedBeltEffects.KEY_NOTIFICATION);
         bindSwitch(R.id.fx_charging, LedBeltEffects.KEY_CHARGING);
         bindSwitch(R.id.fx_call, LedBeltEffects.KEY_CALL);
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // The tile and the red button can switch the light while this screen is in the background.
+        mOnSwitch.setOnCheckedChangeListener(null);
+        mOnSwitch.setChecked(LedBelt.isOn());
+        mOnSwitch.setOnCheckedChangeListener((v, checked) ->
+                LedBelt.setBrightness(checked ? LedBelt.getSavedLevel(this) : 0));
+        mSlider.setProgress(LedBelt.isOn() ? LedBelt.getBrightness() : LedBelt.getSavedLevel(this));
     }
 
     private void bindSwitch(int id, String key) {

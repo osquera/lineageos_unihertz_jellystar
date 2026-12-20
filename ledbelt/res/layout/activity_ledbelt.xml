@@ -19,6 +19,14 @@
         android:text="@string/back_light_title"
         android:textAppearance="?android:attr/textAppearanceMedium" />
 
+    <Switch
+        android:id="@+id/light_on"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:minHeight="48dp"
+        android:text="@string/back_light_on" />
+
     <SeekBar
         android:id="@+id/brightness"
         android:layout_width="match_parent"
