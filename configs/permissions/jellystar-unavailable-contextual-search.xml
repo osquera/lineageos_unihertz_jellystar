@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+     Google apps declare Circle to Search, which Google doesn't enable on this phone. Launcher3
+     then sends a long press on Home to it instead of the assistant, so nothing happens.
+-->
+<permissions>
+    <unavailable-feature name="com.google.android.feature.CONTEXTUAL_SEARCH" />
+</permissions>

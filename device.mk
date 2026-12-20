@@ -144,6 +144,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-mediatek-ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-mediatek-ims.xml \
     $(LOCAL_PATH)/configs/permissions/com.mediatek.ims.config.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/com.mediatek.ims.config.xml
 
+# With Google apps, long-pressing Home should start the assistant, not Circle to Search.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/jellystar-unavailable-contextual-search.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/jellystar-unavailable-contextual-search.xml
+
 PRODUCT_PACKAGES += \
     TeleServiceJellystar
 
