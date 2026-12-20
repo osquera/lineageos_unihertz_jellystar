@@ -418,3 +418,8 @@ vendor.mtk.camera.app.fd.video=1
 vendor.mtk.vdec.decode.error.handle.mode=3
 vendor.mtk.vdec.waitkeyframeforplay=11
 vendor.performance.frs.close=1
+
+# The RIL multiplexer and the power HAL log at verbose level many times a second, which rolls the
+# log buffer over within about 30 s. Keep their info and above.
+log.tag.RILMUXD=I
+log.tag.libPowerHal=I
