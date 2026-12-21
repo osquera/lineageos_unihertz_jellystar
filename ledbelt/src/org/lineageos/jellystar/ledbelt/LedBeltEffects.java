@@ -113,15 +113,16 @@ final class LedBeltEffects {
                 stop();
                 return;
             }
+            // All effects use the level set on the Back light page.
             int peak = LedBelt.getSavedLevel(mContext);
             long elapsed = android.os.SystemClock.uptimeMillis() - mStartTime;
             long next;
             if (ringingActive()) {
-                LedBelt.setFrame((elapsed / CALL_BLINK_MS) % 2 == 0 ? LedBelt.MAX : 0);
+                LedBelt.setFrame((elapsed / CALL_BLINK_MS) % 2 == 0 ? peak : 0);
                 next = CALL_BLINK_MS;
             } else if (mPulseFramesLeft > 0) {
                 boolean on = mPulseFramesLeft % 2 == 0;
-                LedBelt.setFrame(on ? LedBelt.MAX : 0);
+                LedBelt.setFrame(on ? peak : 0);
                 mPulseFramesLeft--;
                 next = on ? PULSE_ON_MS : PULSE_OFF_MS;
             } else if (chargingActive()) {
