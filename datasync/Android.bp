@@ -15,3 +15,15 @@ android_app {
         enabled: false,
     },
 }
+
+java_test_host {
+    name: "JellyStarDataSyncTests",
+    srcs: [
+        "src/org/lineageos/jellystar/datasync/DataSettings.java",
+        "tests/src/**/*.java",
+    ],
+    static_libs: ["junit"],
+    test_options: {
+        unit_test: true,
+    },
+}
