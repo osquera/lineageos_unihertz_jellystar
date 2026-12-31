@@ -15,4 +15,10 @@
         <boolean name="apn_expand_bool" value="true" />
         <boolean name="allow_adding_apns_bool" value="true" />
     </carrier_config>
+    <!-- Verizon keeps VoLTE off until the phone is provisioned, which this one never is
+         (otherwise: *#*#4636#*#* > Phone information > VoLTE Provisioned). Without VoLTE
+         there are no calls on Verizon. -->
+    <carrier_config mcc="311" mnc="480">
+        <boolean name="carrier_volte_provisioning_required_bool" value="false" />
+    </carrier_config>
 </carrier_config_list>
