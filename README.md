@@ -112,12 +112,19 @@ The full list, including what's still untested, is in [STATUS.md](STATUS.md).
 
    If `adb sideload` says *unauthorized* or *no devices*, the phone isn't waiting for the
    package yet: choose *Apply update > Apply from ADB* on the phone and run the command again.
-   Don't choose *Reboot system now* before the sideload has finished: the phone has the
-   LineageOS boot images but not the system yet, and it would boot loop.
-6. Recovery then asks **"To install additional packages, you need to reboot recovery first.
-   Do you want to reboot to recovery now?"** Choose **No** (it's only for add-ons such as
-   [Google apps](#google-apps-optional)), then **Reboot system now**. The first boot takes a
-   few minutes and ends on the setup screen.
+
+   > [!WARNING]
+   > Don't reboot until the computer shows `Total xfer: 1.00x`. Until then the phone has the
+   > LineageOS boot images but no system, and rebooting leaves it in a boot loop that only
+   > [SP Flash Tool](#going-back-to-stock--unbricking) can get it out of.
+6. When the computer shows `Total xfer: 1.00x`, recovery asks **"To install additional
+   packages, you need to reboot recovery first. Do you want to reboot to recovery now?"**
+   Choose **No** (it's only for add-ons such as [Google apps](#google-apps-optional)), then
+   **Reboot system now**. The first boot takes a few minutes and ends on the setup screen.
+
+   Every boot first shows an **"Orange State"** warning ("OS not being verified or Custom
+   OS"). That's normal for any phone with an unlocked bootloader: it continues by itself
+   after 5 seconds.
 
 > [!NOTE]
 > Tested from stock V01.00.04 to the setup screen on 2026-10-16, on a phone whose bootloader
@@ -285,10 +292,27 @@ Upgrade** (needed to switch partition layouts, e.g. from Android 13 firmware) or
 Only**, never *Format All + Download*: it erases the IMEI and calibration data, which the phone
 cannot work without. Power the phone off, hold Volume Up + Volume Down and plug in USB.
 
+**Restoring stock with the SP Flash Tool window:**
+
+1. Download the stock **Android 16** firmware for your region (links below) and unzip it.
+   Don't use the LineageOS release files here.
+2. In SP Flash Tool, choose `download_agent/flash.xml` from the unzipped firmware folder as
+   the download XML. Don't edit that file.
+3. Select **Download Only** (or Firmware Upgrade, see above), then click **Download**.
+4. Plug in the phone: switched off with Volume Up + Volume Down held, or just as it is if it
+   boot loops (see below). If SP Flash Tool times out, unplug, click Download again and plug
+   back in.
+
+When the flash finishes, the phone boots stock Android. If it lands in stock recovery
+instead, choose the factory reset there. To install LineageOS again, start from
+[step 1](#steps); if *OEM unlocking* is off again, redo step 2 too.
+
 **If the phone boot loops** and won't stay off, you don't need the button timing: the phone
-passes through its *preloader* USB mode for a second on every restart, and a loop that keeps
-starting SP Flash Tool catches it. On Linux, from the firmware folder (with
-`download_agent/flash.xml`; set `SPFT` to where SP Flash Tool is):
+passes through its *preloader* USB mode for a second on every restart, and SP Flash Tool
+can catch it when it's waiting: click Download, then plug in the looping phone. If the
+window keeps missing it, on Linux a loop in a **terminal** that keeps restarting SP Flash
+Tool catches it (this is the tested way). Run these commands from the unzipped firmware folder (the one with
+`download_agent/flash.xml`), with `SPFT` set to where SP Flash Tool is:
 
 ```sh
 SPFT=$HOME/Downloads/SP_Flash_Tool_v6.2228_Linux
