@@ -42,7 +42,6 @@ public class DataSyncApp extends Application {
     // From stock's vendor.mediatek.hardware.mtkradioex.data-V3-ndk.so and librilfusion.so.
     private static final int TRANSACTION_SYNC_DATA_SETTINGS = IBinder.FIRST_CALL_TRANSACTION + 7;
     private static final int CLIENT_ID = 4; // The RIL drops the request for any other value.
-    private static final int UNCHANGED = -2;
     // TelephonyIntents.ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED, which is not in the API.
     private static final String ACTION_DEFAULT_DATA_CHANGED =
             "android.intent.action.ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED";
@@ -145,8 +144,7 @@ public class DataSyncApp extends Application {
             boolean dataOn = telephony.isDataEnabledForReason(
                     TelephonyManager.DATA_ENABLED_REASON_USER);
             boolean roamingOn = telephony.isDataRoamingEnabled();
-            send(info.getSimSlotIndex(), new int[] {
-                    dataOn ? 1 : 0, roamingOn ? 1 : 0, defaultSlot, UNCHANGED, UNCHANGED});
+            send(info.getSimSlotIndex(), DataSettings.build(dataOn, roamingOn, defaultSlot));
         }
     }
 
